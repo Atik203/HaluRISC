@@ -15,7 +15,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PDF = ROOT / "Journal_Paper" / "out" / "halurisc.pdf"
+PDF = ROOT / "Journal_Paper" / "out" / "Template.pdf"
 OUT = ROOT / "artifacts" / "results" / "float_position_report.json"
 
 

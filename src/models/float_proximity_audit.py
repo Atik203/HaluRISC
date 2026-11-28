@@ -17,8 +17,8 @@ from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[2]
 PAPER = ROOT / "Journal_Paper"
-AUX = PAPER / "out" / "halurisc.aux"
-PDF = PAPER / "out" / "halurisc.pdf"
+AUX = PAPER / "out" / "Template.aux"
+PDF = PAPER / "out" / "Template.pdf"
 
 
 def main() -> int:

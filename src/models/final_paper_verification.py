@@ -20,9 +20,9 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-TEX = ROOT / "Journal_Paper" / "halurisc.tex"
+TEX = ROOT / "Journal_Paper" / "Template.tex"
 BIB = ROOT / "Journal_Paper" / "ref.bib"
-PDF = ROOT / "Journal_Paper" / "out" / "halurisc.pdf"
+PDF = ROOT / "Journal_Paper" / "out" / "Template.pdf"
 H200 = ROOT / "artifacts" / "results" / "h200"
 OUT = ROOT / "artifacts" / "results" / "final_verification.json"
 

@@ -22,7 +22,7 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-TEX = ROOT / "Journal_Paper" / "halurisc.tex"
+TEX = ROOT / "Journal_Paper" / "Template.tex"
 LEDGER = ROOT / "rewriten.md"
 OUT = ROOT / "artifacts" / "results" / "ledger_audit.json"
 

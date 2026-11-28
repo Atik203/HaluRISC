@@ -131,3 +131,6 @@ Journal_Paper/signature_hires.png
 
 # Manuscript sources (private until publication)
 Journal_Paper/
+
+# IEEE Access fallback (private until submission)
+IEEE_Access/
