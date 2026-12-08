@@ -132,7 +132,12 @@ Journal_Paper/signature_hires.png
 # Manuscript sources (private until publication)
 Journal_Paper/
 
+# Updated manuscript copy and upload package (private)
+Journal_Paper_Updated/
+IEEE_Access_Submission.zip
+
 # IEEE Access fallback (private until submission)
 IEEE_Access/
 
+supervisor_referrence/
 supervisor_reference/
