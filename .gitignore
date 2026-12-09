@@ -141,3 +141,6 @@ IEEE_Access/
 
 supervisor_referrence/
 supervisor_reference/
+
+# Local editor settings (absolute TeX binary paths)
+.vscode/
