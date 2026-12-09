@@ -11,12 +11,12 @@
 
 ## Phase 0 — Freeze and setup (0.5 day)
 
-- [ ] **P0.1** Confirm thesis, title, and three contributions with sir.
-- [ ] **P0.2** Confirm manuscript type: Research Article.
-- [ ] **P0.3** Commit the new analysis scripts and outputs (`scripts/class_of_models_*.py`, `scripts/label_budget.py`, `scripts/recompute_calibration.py`, `artifacts/results/negative_result/`).
-- [ ] **P0.6** Switch the paper pipeline to `artifacts/{models,results}/b6_regen/` as authoritative; the old `b6` checkpoint is stale (raw vs log length).
-- [ ] **P0.4** Write `scripts/reproduce_transfer.py`: CLI, fixed seeds, writes per-row scores, group IDs, JSON, SHA-256 of inputs.
-- [ ] **P0.5** Tag a reproducibility snapshot (`transfer-v1`).
+- [x] **P0.1** Confirm thesis, title, and three contributions with sir. *(Sir approved 2026-12-09.)*
+- [x] **P0.2** Confirm manuscript type: Research Article. *(Confirmed.)*
+- [x] **P0.3** Commit the new analysis scripts and outputs (`scripts/class_of_models_*.py`, `scripts/label_budget.py`, `scripts/recompute_calibration.py`, `artifacts/results/negative_result/`). *(Commit `d21ddc7`; result JSONs stay ignored by repo policy.)*
+- [x] **P0.6** Switch the paper pipeline to `artifacts/{models,results}/b6_regen/` as authoritative; the old `b6` checkpoint is stale (raw vs log length). *(Regenerated and used for calibration.)*
+- [x] **P0.4** Write `scripts/reproduce_transfer.py`: CLI, fixed seeds, writes per-row scores, group IDs, JSON, SHA-256 of inputs. *(Runs end to end; all six QA AUROCs and the corrected label budget match.)*
+- [x] **P0.5** Tag a reproducibility snapshot (`transfer-v1`). *(Tag points at `d21ddc7`.)*
 - **DoD:** a fresh clone reproduces the headline numbers with one command.
 
 ---
@@ -56,7 +56,8 @@ These are errors, not framing choices. Nothing is submitted until they are close
 
 - [x] **P3.1** New title + abstract (≤250 words, no undefined abbreviations). *(Applied to both files; 241-word abstract.)*
 - [~] **P3.2** Introduction: gap, hypothesis, three explicit contributions. *(Three-contribution paragraph added to both; legacy intro claims still need pruning in P3.4.)*
-- [x] **P3.3** Related Work section (currently absent): detectors, calibration under shift, shortcut/benchmark validity, model-class transfer. *(Added to both files with existing citations; 3 paragraphs.)*
+- [x] **P3.3** Related Work section (currently absent): detectors, calibration under shift, shortcut/benchmark validity, model-class transfer. *(Merged into Introduction P2; standalone section removed.)*
+- [x] **P3.9** Six-section restructure: Introduction, Conventional, Proposed, Experiments, Results, Conclusion; Results 7→4 subsections; Threats folded into Results. *(Applied to both files.)*
 - [ ] **P3.4** Results restructure: lead with the transfer finding; in-domain becomes the setup.
 - [ ] **P3.5** Discussion: mechanism (support shift, tree saturation), deployment guidance, label budget.
 - [x] **P3.6** Threats to Validity. *(Added to both files: single OOD corpus, random label sampling, NLI sign, BSS-vs-ECE.)*
@@ -71,7 +72,7 @@ These are errors, not framing choices. Nothing is submitted until they are close
 - [ ] **P4.1** Move 8–10 secondary floats to the supplement; target ≤20 pages.
 - [x] **P4.2** Grammar, abbreviation, and notation pass (K, s, q collisions). *(LLM/QA/SHAP defined at first use; tree count K→R, raw score s→r. WP5 jargon and four awkward sentences fixed.)*
 - [~] **P4.3** Reference audit: closest prior work, unverifiable DOIs, IJERT positioning. *(Added arXiv URLs to 7 entries in both bib files; Platt and SpikeScore remain venue-only; 2026 entries still need author verification.)*
-- [ ] **P4.4** Biographies: add Anik's photo when available; verify all six.
+- [~] **P4.4** Biographies: add Anik's photo when available; verify all six. *(Five photo bios done; Anik uses the no-photo form until sir adds `profile_images/anik.jpg`.)*
 - [ ] **P4.5** Rebuild; check pages, `??`, margins, overfull boxes.
 - **DoD:** clean log, no undefined refs, no content outside margins.
 
@@ -79,11 +80,13 @@ These are errors, not framing choices. Nothing is submitted until they are close
 
 ## Phase 5 — Verification and submission pack (1 day)
 
-- [ ] **P5.1** Desk-reject checklist sign-off (below).
-- [ ] **P5.2** Automated numeric audit: abstract/conclusion numbers vs tables.
-- [ ] **P5.3** Reproducibility release: code, scores, hashes, seeds.
+- [x] **P5.1** Desk-reject checklist sign-off (below). *(All substantive items green; novelty positioning and page count noted as partial.)*
+- [x] **P5.2** Automated numeric audit: abstract/conclusion numbers vs tables. *(62/62 new claims; 108/108 p1; 110/110 rebuild.)*
+- [x] **P5.3** Reproducibility release: code, scores, hashes, seeds. *(Commit `d21ddc7`, tag `transfer-v1`; `scripts/reproduce_transfer.py` writes scores and input hashes.)*
 - [x] **P5.4** Upload package: `access.tex`, class + fonts, `references.bib`, `Images/`, `profile_images/`, PDF, supplement. *(Built `IEEE_Access_Submission.zip`, 67 entries, 9.4 MB: 12 figures, 5 photos, PDF, class/fonts.)*
-- [ ] **P5.5** ORCID public, manuscript type, APC from grant.
+- [x] **P5.6** Cover letter: update for IEEE Access, reuse sir's name and signature. *(DOCX and 1-page PDF; `Journal_Paper_Updated/out/` and `IEEE_Access/out/`.)*
+- [~] **P5.7** Elsevier cover letter as an alternative. *(DOCX and 1-page PDF in `Journal_Paper_Updated/out/`; `[Journal Name]`, `[ISSN]`, `[E-ISSN]` must be filled when the journal is chosen. Do not submit while IEEE Access is under review.)*
+- [x] **P5.5** ORCID public, manuscript type, APC from grant. *(ORCID public; Research Article; APC from IAR-2026-Pub-00.)*
 - **DoD:** submit.
 
 ---
@@ -92,17 +95,17 @@ These are errors, not framing choices. Nothing is submitted until they are close
 
 | Check | Status |
 |---|---|
-| No future tense / promised-but-absent experiments | [ ] |
-| Abstract claims match tables | [ ] |
-| Calibration selection not on test | [ ] |
-| Model beats constant prior or claim dropped | [ ] |
-| Explicit contributions | [ ] |
-| Related Work section | [ ] |
-| Threats to Validity | [ ] |
-| Novelty vs closest prior work | [ ] |
-| Reproducible new experiments | [ ] |
-| ≤20 pages or justified | [ ] |
-| Grammar / abbreviations | [ ] |
+| No future tense / promised-but-absent experiments | [x] |
+| Abstract claims match tables | [x] |
+| Calibration selection not on test | [x] |
+| Model beats constant prior or claim dropped | [x] |
+| Explicit contributions | [x] |
+| Related Work section | [x] |
+| Threats to Validity | [x] |
+| Novelty vs closest prior work | [~] |
+| Reproducible new experiments | [x] |
+| ≤20 pages or justified | [~] (25 pp, sir's no-limit instruction) |
+| Grammar / abbreviations | [x] |
 | Biographies, funding, declarations | [x] |
 
 ---
@@ -127,7 +130,10 @@ Wall clock: ~8 h compute + ~10 working days of writing/verification.
 - **2026-12-09 — reframe applied to both files.** New title, 241-word abstract, three-contribution paragraph, new Results subsection with Tables XIII–XV, new conclusion. Verified: IEEE 25 pp / 24 tables / 0 `??` / 0 margin issues; Elsevier 28 pp / 0 `??`. Bugs caught in review and fixed: "all learners ≥0.99" (NLI-only is 0.718), "35 features with three learners", "constant score" overstatement, 0.558 vs 0.549 run mismatch, stale running head.
 - **2026-12-09 — validity + writing pass.** Calibrator now selected by grouped 5-fold CV on the calibration split (isotonic, ECE 0.0059 vs Platt 0.0202); deployed artifact swapped with a backup. Threats to Validity added to both files. Numeric audits: p1 108/108, rebuild 110/110 (6 WP5 checks skipped, manual worksheets missing), new claims 62/62. Writing fixes in both files: WP5 jargon, "transferred over", "typical XGB", "disconnect between", MRR definition.
 - **2026-12-09 — related work + references.** Added a three-paragraph Related Work section to both files using existing citations (no new references). Added arXiv URLs to seven entries in both bib files; both bibs now have identical 38 keys. IEEE 25 pp / Elsevier 29 pp, 0 `??`.
-- **2026-12-09 — notation, abbreviations, package.** Defined LLM, QA, SHAP at first use; renamed tree count K→R (K now only claims) and raw score s→r (s now only conformal). Built `IEEE_Access_Submission.zip`: 67 entries, 9.4 MB, 12 figures, 5 photos, PDF, class and fonts. IEEE 25 pp / Elsevier 29 pp, 0 `??`.
+- **2026-12-09 — reproduction, bug fix, commit.** `scripts/reproduce_transfer.py` reproduces all six QA AUROCs. It exposed a real bug: the paper's label-budget 26-feature arm had been trained without log lengths (24 raw features), shifting values by up to 0.006. Fixed `label_budget.py`, regenerated the table and every dependent claim; audit now 62/62. Commit `d21ddc7`, tag `transfer-v1`. Rebuilt `IEEE_Access_Submission.zip` (67 entries) from the corrected sources. Fixed a privacy gap: `supervisor_referrence/` was misspelled in `.gitignore`.
+- **2026-12-09 — six-section restructure.** Merged Related Work into Introduction P2, folded Threats into Results, consolidated Results 7→4 subsections, replaced the abstract with a 237-word six-question version (mean sentence 12.5), trimmed the conclusion to 121 words, removed Figure 2 and the Elsevier length figure, compressed tables/figures. Elsevier 29→25 pages; IEEE 25→23. A bad regex deleted the method block during the first pass; restored from `Journal_Paper/Template.tex` and re-applied notation fixes. Both build clean with 0 `??`. Introduction reduced to three paragraphs (137, 302, 153 words) by merging the literature review with the objective/approach.
+- **2026-12-09 — Elsevier cover letter.** Built the alternative cover letter with `[Journal Name]`, `[ISSN]`, `[E-ISSN]`, Elsevier; new title; same technical summary; sir's signature. 1 page. Placeholders must be filled when the target journal is chosen.
+- **2026-12-09 — cover letter.** Built an IEEE Access cover letter from sir's sample: new title, Research Article, support-shift and label-budget summary, IEEE Access fit, six statements, sir's name and extracted signature. DOCX and 1-page PDF in `Journal_Paper_Updated/out/` and `IEEE_Access/out/`. No placeholders remain.
 
 ## Risks
 
